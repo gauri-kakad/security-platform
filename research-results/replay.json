@@ -1,0 +1,105 @@
+{
+  "config": {
+    "repetitions": 5
+  },
+  "results": {
+    "headline": "30 of 30 submissions produced the expected outcome",
+    "tables": [
+      {
+        "title": "Outcome by case",
+        "columns": [
+          "Case",
+          "Expected",
+          "Observed",
+          "Correct",
+          "Runs",
+          "Mean processing (ms)"
+        ],
+        "rows": [
+          [
+            "Expired token",
+            "EXPIRED",
+            "EXPIRED",
+            5,
+            5,
+            8.086
+          ],
+          [
+            "Reused token",
+            "TOKEN_REUSED",
+            "TOKEN_REUSED",
+            5,
+            5,
+            18.463
+          ],
+          [
+            "Invalid session",
+            "INVALID_SESSION",
+            "INVALID_SESSION",
+            5,
+            5,
+            8.066
+          ],
+          [
+            "Cross-session response",
+            "CROSS_SESSION",
+            "CROSS_SESSION",
+            5,
+            5,
+            17.956
+          ],
+          [
+            "Valid token",
+            "ACCEPTED",
+            "ACCEPTED",
+            5,
+            5,
+            19.291
+          ],
+          [
+            "Duplicate response",
+            "DUPLICATE",
+            "DUPLICATE",
+            5,
+            5,
+            11.234
+          ]
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "title": "Mean processing time (ms)",
+        "type": "bar",
+        "labels": [
+          "Expired token",
+          "Reused token",
+          "Invalid session",
+          "Cross-session response",
+          "Valid token",
+          "Duplicate response"
+        ],
+        "series": [
+          {
+            "name": "ms",
+            "data": [
+              8.086,
+              18.463,
+              8.066,
+              17.956,
+              19.291,
+              11.234
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "Calls the same verification function the HTTP API uses, against the database, inside a temporary organization that is deleted afterwards.",
+      "Processing time excludes network latency.",
+      "Replay protection does not prove acoustic presence: a participant who knows the frequency can still report it."
+    ]
+  },
+  "durationMs": 2911,
+  "evidenceType": "Automated software test"
+}

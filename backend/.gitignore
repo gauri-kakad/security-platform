@@ -1,0 +1,4 @@
+node_modules/
+.env
+*.log
+vedikakakad907_db_user.txt

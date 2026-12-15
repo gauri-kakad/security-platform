@@ -1,0 +1,106 @@
+{
+  "config": {
+    "campaigns": 12,
+    "noise": 40,
+    "seed": 5
+  },
+  "results": {
+    "headline": "At the live threshold (3): pair precision 0.892, recall 0.786 (synthetic data)",
+    "tables": [
+      {
+        "title": "76 synthetic alerts, 12 related groups, 40 unrelated",
+        "columns": [
+          "Link threshold",
+          "Precision",
+          "Recall",
+          "F1",
+          "Correct pairs",
+          "Incorrect pairs",
+          "Missed pairs",
+          "Processing (ms)"
+        ],
+        "rows": [
+          [
+            2,
+            0.733,
+            0.786,
+            0.759,
+            33,
+            12,
+            9,
+            1.891
+          ],
+          [
+            3,
+            0.892,
+            0.786,
+            0.836,
+            33,
+            4,
+            9,
+            1.283
+          ],
+          [
+            4,
+            1,
+            0.595,
+            0.746,
+            25,
+            0,
+            17,
+            1.27
+          ],
+          [
+            5,
+            1,
+            0.095,
+            0.174,
+            4,
+            0,
+            38,
+            1.16
+          ]
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "title": "Precision and recall by link threshold",
+        "type": "line",
+        "labels": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "series": [
+          {
+            "name": "Precision",
+            "data": [
+              0.733,
+              0.892,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Recall",
+            "data": [
+              0.786,
+              0.786,
+              0.595,
+              0.095
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "Ground truth is defined by the generator. One third of related groups share almost nothing, so some misses are expected.",
+      "Union-find grouping is transitive: one wrong link can merge two groups.",
+      "A correlation is a lead for investigation, not proof of a coordinated attack."
+    ]
+  },
+  "durationMs": 7,
+  "evidenceType": "Software simulation (synthetic data)"
+}

@@ -1,0 +1,17 @@
+node_modules/
+# Environment files and certificates: never commit
+.env
+.env.*
+!.env.example
+*.pem
+certs/
+# Build output, logs, caches
+dist/
+build/
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.vercel/

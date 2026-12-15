@@ -1,0 +1,6 @@
+vedikakakad907_db_user
+VrlQrI3oQ0jWjuYB
+
+
+mongodb+srv://vedikakakad907_db_user:VrlQrI3oQ0jWjuYB
+@unifiedattendancecluste.dxwdznn.mongodb.net/

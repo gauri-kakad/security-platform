@@ -1,0 +1,187 @@
+{
+  "config": {
+    "halfLifeHours": 24
+  },
+  "results": {
+    "headline": "After one week without remediation trust stays at 59; time decay alone would give 99.6",
+    "tables": [
+      {
+        "title": "Scripted timeline",
+        "columns": [
+          "Hour",
+          "Step",
+          "Trust",
+          "Level",
+          "B",
+          "S",
+          "A",
+          "I",
+          "Cap",
+          "Decay only (no cap)"
+        ],
+        "rows": [
+          [
+            0,
+            "Normal use",
+            100,
+            "Normal",
+            0,
+            0,
+            0,
+            0,
+            100,
+            100
+          ],
+          [
+            1.1,
+            "Repeated sign-in failures",
+            88.7,
+            "Normal",
+            0,
+            0,
+            45.024,
+            0,
+            100,
+            88.7
+          ],
+          [
+            2.1,
+            "Replayed tokens",
+            77.7,
+            "Caution",
+            0,
+            45.024,
+            44.08,
+            0,
+            100,
+            77.7
+          ],
+          [
+            3.1,
+            "Restricted access; high alert opens",
+            59,
+            "Elevated Risk",
+            0,
+            44.08,
+            43.147,
+            59.238,
+            59,
+            63.4
+          ],
+          [
+            24,
+            "One day later",
+            59,
+            "Elevated Risk",
+            0,
+            27.228,
+            26.567,
+            38.782,
+            59,
+            76.9
+          ],
+          [
+            168,
+            "One week later",
+            59,
+            "Elevated Risk",
+            0,
+            0.495,
+            0.481,
+            0.764,
+            59,
+            99.6
+          ],
+          [
+            169,
+            "Re-authentication succeeds",
+            59,
+            "Elevated Risk",
+            0,
+            0.121,
+            0.117,
+            0.742,
+            59,
+            99.6
+          ],
+          [
+            170,
+            "Incident resolved by administrator",
+            99.9,
+            "Normal",
+            0,
+            0.029,
+            0.028,
+            0.181,
+            100,
+            99.6
+          ],
+          [
+            240,
+            "Three days after resolution",
+            100,
+            "Normal",
+            0,
+            0.004,
+            0.004,
+            0.024,
+            100,
+            99.9
+          ]
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "title": "Trust over the scripted timeline",
+        "type": "line",
+        "labels": [
+          "0 h",
+          "1.1 h",
+          "2.1 h",
+          "3.1 h",
+          "24 h",
+          "168 h",
+          "169 h",
+          "170 h",
+          "240 h"
+        ],
+        "series": [
+          {
+            "name": "Platform model",
+            "data": [
+              100,
+              88.7,
+              77.7,
+              59,
+              59,
+              59,
+              59,
+              99.9,
+              100
+            ]
+          },
+          {
+            "name": "Time decay only",
+            "data": [
+              100,
+              88.7,
+              77.7,
+              63.4,
+              76.9,
+              99.6,
+              99.6,
+              99.6,
+              99.9
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "A scripted sequence run through the live scoring function; it demonstrates behaviour and does not measure accuracy."
+    ]
+  },
+  "durationMs": 1,
+  "evidenceType": "Software simulation (scripted)"
+}

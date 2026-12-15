@@ -1,0 +1,238 @@
+{
+  "config": {
+    "trials": 8,
+    "frames": 90,
+    "gateDb": 15,
+    "retries": 2,
+    "seed": 7
+  },
+  "results": {
+    "headline": "Mean false acceptance with no signal: existing detector 0.844, with quality gate 0 (simulation)",
+    "tables": [
+      {
+        "title": "Rates over 8 trials per condition",
+        "columns": [
+          "SNR (dB)",
+          "Method",
+          "Detection success",
+          "False rejection",
+          "False accept: wrong frequency",
+          "False accept: no signal",
+          "Mean time (ms, simulated)",
+          "Mean deviation (Hz)"
+        ],
+        "rows": [
+          [
+            -10,
+            "Existing FFT detector",
+            1,
+            0,
+            0,
+            0.875,
+            383.333,
+            0
+          ],
+          [
+            -10,
+            "Existing + quality gate",
+            1,
+            0,
+            0,
+            0,
+            383.333,
+            0
+          ],
+          [
+            -10,
+            "Gate + retransmission",
+            1,
+            0,
+            0,
+            0,
+            383.333,
+            0
+          ],
+          [
+            -20,
+            "Existing FFT detector",
+            1,
+            0,
+            0,
+            0.75,
+            383.333,
+            0.625
+          ],
+          [
+            -20,
+            "Existing + quality gate",
+            1,
+            0,
+            0,
+            0,
+            458.333,
+            0.5
+          ],
+          [
+            -20,
+            "Gate + retransmission",
+            1,
+            0,
+            0,
+            0,
+            458.333,
+            0.5
+          ],
+          [
+            -30,
+            "Existing FFT detector",
+            1,
+            0,
+            1,
+            0.75,
+            697.917,
+            97.5
+          ],
+          [
+            -30,
+            "Existing + quality gate",
+            0,
+            1,
+            0,
+            0,
+            null,
+            null
+          ],
+          [
+            -30,
+            "Gate + retransmission",
+            0,
+            1,
+            0,
+            0,
+            null,
+            null
+          ],
+          [
+            -40,
+            "Existing FFT detector",
+            1,
+            0,
+            0.875,
+            1,
+            643.75,
+            182.25
+          ],
+          [
+            -40,
+            "Existing + quality gate",
+            0,
+            1,
+            0,
+            0,
+            null,
+            null
+          ],
+          [
+            -40,
+            "Gate + retransmission",
+            0,
+            1,
+            0,
+            0,
+            null,
+            null
+          ]
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "title": "Detection success by noise level",
+        "type": "bar",
+        "labels": [
+          "-10 dB",
+          "-20 dB",
+          "-30 dB",
+          "-40 dB"
+        ],
+        "series": [
+          {
+            "name": "Existing FFT detector",
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Existing + quality gate",
+            "data": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Gate + retransmission",
+            "data": [
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "title": "False acceptance when no signal is transmitted",
+        "type": "bar",
+        "labels": [
+          "-10 dB",
+          "-20 dB",
+          "-30 dB",
+          "-40 dB"
+        ],
+        "series": [
+          {
+            "name": "Existing FFT detector",
+            "data": [
+              0.875,
+              0.75,
+              0.75,
+              1
+            ]
+          },
+          {
+            "name": "Existing + quality gate",
+            "data": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Gate + retransmission",
+            "data": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "The detector is the original useUltrasonic.js, executed unchanged against a software model of the Web Audio analyser.",
+      "A trial listens for at most 90 frames (about 1.5 s). The real page listens for up to 180 s, which gives noise far more chances to be accepted.",
+      "SNR is the broadband ratio of tone power to white-noise power. Real rooms, speakers and phone microphones behave differently.",
+      "The quality gate and retransmission are advisory analysis; they do not change what the attendance server accepts.",
+      "The default gate of 15 dB was chosen using this same simulator (checked on a second seed). A strict gate also rejects weak genuine signals; change it and re-run to see the trade-off."
+    ]
+  },
+  "durationMs": 19229,
+  "evidenceType": "Software simulation"
+}
